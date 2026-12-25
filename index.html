@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>로그인 연결</title>
+<style>:root{color-scheme:light dark}body{font:18px/1.6 "Apple SD Gothic Neo",sans-serif;max-width:32em;margin:15vh auto;padding:0 20px;word-break:keep-all}</style>
+</head>
+<body>
+<p id="say">로그인 결과를 이 컴퓨터의 프로그램으로 넘기는 페이지야.</p>
+<p id="more" hidden><a id="go">프로그램으로 넘기기</a></p>
+<script>
+// 로그인하고 받은 code와 state를 이 컴퓨터의 프로그램으로만 넘긴다. 다른 곳으로는 보내지 않고 저장하지도 않는다.
+const q = new URLSearchParams(location.search), code = q.get('code') || '', state = q.get('state') || '', say = document.getElementById('say');
+if (location.search) history.replaceState(null, '', location.pathname);
+if (/^[\w.-]{4,300}$/.test(code) && /^[0-9a-f]{32}$/.test(state)) {
+  const to = 'http://127.0.0.1:4317/tao?' + new URLSearchParams({ code, state });
+  say.textContent = '프로그램으로 넘어가는 중이야. 넘어가지 않으면 로그인한 맥에서 프로그램이 켜져 있는지 보고 아래를 눌러 줘.';
+  document.getElementById('go').href = to; document.getElementById('more').hidden = false; location.replace(to);
+} else if (q.toString()) say.textContent = '로그인 결과를 받지 못했어. 프로그램의 설정에서 "타오월드에 로그인"을 다시 눌러 줘.';
+</script>
+</body>
+</html>
